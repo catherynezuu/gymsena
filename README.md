@@ -1,34 +1,35 @@
-# Instalación del Proyecto Django en Windows
+# GymSENA
 
-Este documento describe los pasos para instalar y configurar un proyecto de Django en un entorno Windows.
+Sistema web de inventario y préstamos de equipos desarrollado con Django.
 
-## Paso 1: Clonar el Repositorio
+## Funcionalidades
+- Gestión de categorías e inventario con control de stock y disponibles
+- Registro de usuarios por cédula
+- Préstamos y devoluciones con validación de existencias
+- Marcado de préstamos retrasados
+- Historial de transacciones con filtros e impresión
+- Acceso con autenticación
 
-Clona el repositorio del proyecto desde GitHub:
+## Tecnologías
+Python · Django · SQLite / PostgreSQL · JavaScript · HTML · CSS
 
-`git clone https://github.com/catherynezuu/gymsena.git`
+## Instalación (Windows)
+```powershell
+git clone https://github.com/catherynezuu/gymsena.git
+cd gymsena
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py createsuperuser
+python manage.py runserver
+```
+Abre http://127.0.0.1:8000/ e inicia sesión con el usuario que creaste.
 
-## Paso 2: Crear un Entorno Virtual
+## Base de datos
+Por defecto usa SQLite, sin configuración adicional. Para usar PostgreSQL define las variables de entorno `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST` y `DB_PORT`.
 
-Dentro de la raíz del proyecto, crea un entorno virtual utilizando venv. Abre la línea de comandos y ejecuta:
-
-`python -m venv venv`
-
-## Paso 3: Activar el Entorno Virtual
-
-Activa el entorno virtual recién creado. Desde la línea de comandos, ejecuta:
-
-`venv\Scripts\activate`
-
-## Paso 4: Instalar Dependencias
-
-Instala las dependencias del proyecto que se encuentran en el archivo requirements.txt. Asegúrate de estar dentro del entorno virtual y en la raíz del proyecto, luego ejecuta:
-
-`pip install -r requirements.txt`
-
-## Paso 5: Realizar Migraciones
-
-Aplica las migraciones del proyecto. Desde la línea de comandos y dentro del entorno virtual, ejecuta:
-
-`python manage.py migrate`
-
+## Pruebas
+```powershell
+python manage.py test
+```
