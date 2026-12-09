@@ -15,14 +15,19 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path
+from django.urls import path, include
 from inventario import views
+from rest_framework.routers import DefaultRouter
+from inventario.api import CategoriaViewSet
+
+router = DefaultRouter()
+router.register('categorias', CategoriaViewSet, basename='api-categorias')
 
 urlpatterns = [
+    path('api/', include(router.urls)),
     path('admin/', admin.site.urls),
     path('logout/', views.signout, name='logout'),
     path('signin/', views.signin, name='signin'),
-
     path('', views.home, name='home'),
     path('prestamo/', views.prestamo, name="prestamo"),
     path('devolucion/',views.devolucion, name='devolucion'),
