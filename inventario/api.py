@@ -3,8 +3,8 @@ from django.http import JsonResponse
 from django.views.decorators.csrf import ensure_csrf_cookie
 from rest_framework import viewsets, status
 from rest_framework.response import Response
-from .models import Categoria
-from .serializers import CategoriaSerializer
+from .models import Categoria, Inventario
+from .serializers import CategoriaSerializer, InventarioSerializer
 
 
 @ensure_csrf_cookie
@@ -25,3 +25,17 @@ class CategoriaViewSet(viewsets.ModelViewSet):
                 {'detail': 'No se puede eliminar: la categoría tiene elementos.'},
                 status=status.HTTP_409_CONFLICT,
             )
+
+
+class InventarioViewSet(viewsets.ModelViewSet):
+    queryset = Inventario.objects.select_related('categoria').order_by('nombre')
+    serializer_class = InventarioSerializer
+
+    def destroy(self, request, *args, **kwargs):
+        elemento = self.get_object()
+        if elemento.disponibles < elemento.stock:
+            return Response(
+                {'detail': 'No se puede eliminar: tiene préstamos abiertos.'},
+                status=status.HTTP_409_CONFLICT,
+            )
+        return super().destroy(request, *args, **kwargs)
